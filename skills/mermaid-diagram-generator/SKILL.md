@@ -20,6 +20,8 @@ Turn requirements, code, or existing diagrams into readable Mermaid without inve
 - Mermaid versions and host renderers differ (for example, GitHub, VS Code extensions, and Mermaid Live). Check official documentation and target support before selecting beta diagrams or version-sensitive syntax.
 - New flowchart `@{ shape: ..., label: ... }` declarations require Mermaid 11.3.0+. Individual shape tokens may need a newer renderer; favor legacy delimiters for common shapes when the version is unknown. Use [the shape catalog](./references/flowchart-shapes.md) to check individual token support in the target renderer.
 - Flowchart edge `step` animations and the `flowchart.stepDuration` and `flowchart.stepNumbers` settings require Mermaid 12.3.0+. Set `step` to a positive integer; edges with the same value play together. Use `flowchart.stepNumbers: true` to keep the order readable in print or for reduced-motion users, since reduced-motion preferences hide the animation and highlight. Do not rely on animation alone to convey sequence; see the [versioned flowchart documentation](https://github.com/mermaid-js/mermaid/blob/mermaid%4012.3.0/packages/mermaid/src/docs/syntax/flowchart.md#step-by-step-flow-animation-v1230).
+- Mermaid 12.4.0 adds the `grid` layout for deterministic row and column placement in supported diagram families. In flowcharts and agentflow, set node placement with `@{ row: ..., column: ... }`; check target renderer support and consult the [versioned grid layout documentation](https://github.com/mermaid-js/mermaid/blob/mermaid%4012.4.0/packages/mermaid/src/docs/syntax/grid-layout.md).
+- Current Agentflow syntax uses the `agentflow` keyword; `agentflow-beta` remains an alias. Check target renderer compatibility and consult the [versioned Agentflow documentation](https://github.com/mermaid-js/mermaid/blob/mermaid%4012.4.0/packages/mermaid/src/docs/syntax/agentflow.md).
 - For flowcharts, use stable ASCII IDs and concise display labels. Spaces alone do **not** require quotes. Use `A["..."]` when a label contains syntax-sensitive punctuation, a reserved word such as `end`, or characters that conflict with Mermaid syntax. Use `<br/>` only when needed for readability.
 - Where supported by the selected diagram family, supply a meaningful `accTitle` and `accDescr`. Also explain the diagram's essential meaning in surrounding prose, use descriptive relationship/branch labels, and do not rely on color alone to convey meaning.
 
@@ -44,6 +46,20 @@ flowchart LR
     INPUT@{ shape: doc, label: "Request" }
     TASK@{ shape: fr-rect, label: "Process request" }
     INPUT --> TASK
+```
+
+### Grid layout (Mermaid 12.4.0+)
+
+Use grid layout when explicit row and column placement is more useful than placement derived from edge direction.
+
+```mermaid
+---
+config:
+  layout: grid
+---
+flowchart TB
+    A@{ row: 1, column: 1 } --> B@{ row: 1, column: 2 }
+    B --> C@{ row: 2, column: 2 }
 ```
 
 ### Repair example

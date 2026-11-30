@@ -55,3 +55,9 @@ Choose a family based on the information being communicated. The official links 
 | Radar chart | Comparing multiple dimensions across subjects | [Radar](https://mermaid.js.org/syntax/radar.html) | Check target renderer |
 | Treemap | Hierarchical proportions and nested categories | [Treemap](https://mermaid.js.org/syntax/treemap.html) | Check target renderer |
 | Venn diagram | Overlap and inclusion between sets | [Venn](https://mermaid.js.org/syntax/venn.html) | v11.12.3+ (beta) |
+
+## Layout algorithms
+
+| Layout | Choose it for | Official syntax | Min version / Status |
+| --- | --- | --- | --- |
+| Grid layout | Deterministic row and column placement in supported diagram families | [Grid layout](https://mermaid.js.org/syntax/grid-layout.html) | Confirmed in [v12.4.0](https://github.com/mermaid-js/mermaid/blob/mermaid%4012.4.0/packages/mermaid/CHANGELOG.md) |

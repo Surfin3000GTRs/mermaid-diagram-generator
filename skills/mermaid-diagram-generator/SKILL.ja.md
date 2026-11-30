@@ -20,6 +20,8 @@ description: '適切なダイアグラムタイプ、構文、シェイプ、レ
 - Mermaid のバージョンやホストレンダラーは環境によって異なる(例: GitHub、VS Code 拡張機能、Mermaid Live)。ベータ版ダイアグラムやバージョン依存の構文を選択する前に、公式ドキュメントと対象環境のサポート状況を確認する。
 - 新しいフローチャートの `@{ shape: ..., label: ... }` 宣言には Mermaid 11.3.0 以降が必要。個々のシェイプトークンにはさらに新しいレンダラーが必要な場合がある。バージョンが不明な場合は、一般的なシェイプには従来のデリミタを優先する。対象レンダラーでの個々のトークンのサポート状況は[シェイプカタログ](./references/flowchart-shapes.md)で確認する。
 - フローチャートのエッジ `step` アニメーションと `flowchart.stepDuration`、`flowchart.stepNumbers` 設定には Mermaid 12.3.0 以降が必要。`step` には正の整数を指定し、同じ値のエッジは同時に再生される。印刷時や視差効果を減らす設定の利用者にも順序を示すには `flowchart.stepNumbers: true` を使う。視差効果を減らす設定ではアニメーションとハイライトが非表示になる。順序をアニメーションだけに頼って伝えない。[バージョン固定のフローチャート公式ドキュメント](https://github.com/mermaid-js/mermaid/blob/mermaid%4012.3.0/packages/mermaid/src/docs/syntax/flowchart.md#step-by-step-flow-animation-v1230)を参照する。
+- Mermaid 12.4.0 では、対応するダイアグラムファミリーで行と列の位置を決定できる `grid` レイアウトが追加された。フローチャートと agentflow では `@{ row: ..., column: ... }` でノードの位置を指定する。対象レンダラーでのサポート状況を確認し、[バージョン固定のグリッドレイアウト公式ドキュメント](https://github.com/mermaid-js/mermaid/blob/mermaid%4012.4.0/packages/mermaid/src/docs/syntax/grid-layout.md)を参照する。
+- 現行の Agentflow 構文では `agentflow` キーワードを使い、`agentflow-beta` もエイリアスとして引き続き使える。対象レンダラーとの互換性を確認し、[バージョン固定の Agentflow 公式ドキュメント](https://github.com/mermaid-js/mermaid/blob/mermaid%4012.4.0/packages/mermaid/src/docs/syntax/agentflow.md)を参照する。
 - フローチャートでは、安定した ASCII ID と簡潔な表示ラベルを使う。スペースだけでは引用符は**不要**。ラベルに構文に影響する句読点、`end` などの予約語、Mermaid 構文と競合する文字が含まれる場合は `A["..."]` を使う。`<br/>` は可読性のために必要な場合のみ使う。
 - 選択したダイアグラムファミリーでサポートされている場合は、意味のある `accTitle` と `accDescr` を提供する。また、ダイアグラムの本質的な意味を周囲の文章でも説明し、説明的な関係/分岐ラベルを使い、色だけに頼って意味を伝えない。
 
@@ -44,6 +46,20 @@ flowchart LR
     INPUT@{ shape: doc, label: "Request" }
     TASK@{ shape: fr-rect, label: "Process request" }
     INPUT --> TASK
+```
+
+### グリッドレイアウト (Mermaid 12.4.0 以降)
+
+エッジの方向から自動的に位置を決めるよりも、行と列を明示する方が適切な場合にグリッドレイアウトを使う。
+
+```mermaid
+---
+config:
+  layout: grid
+---
+flowchart TB
+    A@{ row: 1, column: 1 } --> B@{ row: 1, column: 2 }
+    B --> C@{ row: 2, column: 2 }
 ```
 
 ### 修復例
