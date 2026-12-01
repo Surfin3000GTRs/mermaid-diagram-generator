@@ -51,6 +51,8 @@ jobs:
             --verbose
             --no-progress
             --accept 200,403,429
+            --max-retries 5
+            --retry-wait-time 5
             "**/*.md"
           fail: true
         env:
