@@ -52,8 +52,17 @@ def latest_release(token):
 
 def syntax_files(release, token):
     ref = quote(f"mermaid@{release}", safe="")
-    url = f"{GITHUB_API}/repos/{UPSTREAM}/contents/packages/docs/syntax?ref={ref}"
-    entries = request(url, token)
+    # Mermaid 13 moved the docs; older tags only have the previous path.
+    for path in ("packages/docs/syntax", "packages/mermaid/src/docs/syntax"):
+        url = f"{GITHUB_API}/repos/{UPSTREAM}/contents/{path}?ref={ref}"
+        try:
+            entries = request(url, token)
+            break
+        except HTTPError as error:
+            if error.code != 404:
+                raise
+    else:
+        raise ValueError("Syntax directory not found in either known location")
     if not isinstance(entries, list):
         raise ValueError("Unexpected syntax directory response")
     return {entry["name"][:-3] for entry in entries
