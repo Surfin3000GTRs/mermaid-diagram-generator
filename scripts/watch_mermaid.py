@@ -52,7 +52,7 @@ def latest_release(token):
 
 def syntax_files(release, token):
     ref = quote(f"mermaid@{release}", safe="")
-    url = f"{GITHUB_API}/repos/{UPSTREAM}/contents/packages/mermaid/src/docs/syntax?ref={ref}"
+    url = f"{GITHUB_API}/repos/{UPSTREAM}/contents/packages/docs/syntax?ref={ref}"
     entries = request(url, token)
     if not isinstance(entries, list):
         raise ValueError("Unexpected syntax directory response")
