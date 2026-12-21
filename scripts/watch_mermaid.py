@@ -92,8 +92,10 @@ def changelog_excerpt(text, baseline, latest):
         if version(baseline) < version(current) <= version(latest):
             end = headings[index + 1].start() if index + 1 < len(headings) else len(text)
             sections.append(text[match.start():end].strip())
-    if not seen_baseline or not any(section.startswith(f"## {latest}\n") for section in sections):
-        raise ValueError("The versioned changelog does not contain both baseline and latest releases")
+    # A major release may drop older history (13.0.0 has no 12.x sections),
+    # so only the latest section is required; baseline is best-effort.
+    if not any(section.startswith(f"## {latest}\n") for section in sections):
+        raise ValueError("The versioned changelog does not contain the latest release")
     excerpt = "\n\n".join(sections)
     limit = 40000
     if len(excerpt.encode("utf-8")) > limit:
