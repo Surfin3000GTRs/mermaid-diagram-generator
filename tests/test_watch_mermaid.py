@@ -38,8 +38,10 @@ class WatchTests(unittest.TestCase):
         self.assertIn("intermediate", result)
         self.assertIn("latest", result)
         self.assertNotIn("old", result)
+        missing = watch.changelog_excerpt(text, "12.2.0", "12.5.0")
+        self.assertIn("does not include the baseline release 12.2.0", missing)
         with self.assertRaises(ValueError):
-            watch.changelog_excerpt(text, "12.2.0", "12.5.0")
+            watch.changelog_excerpt(text, "12.3.0", "12.6.0")
 
     def test_find_issue_paginates_and_ignores_pull_requests(self):
         marker = "<!-- marker -->"
