@@ -84,17 +84,18 @@ def catalog_difference(release, token):
 def changelog_excerpt(text, baseline, latest):
     headings = list(re.finditer(r"(?m)^## (\d+\.\d+\.\d+)\s*$", text))
     sections = []
-    seen_baseline = False
     for index, match in enumerate(headings):
         current = match.group(1)
-        if current == baseline:
-            seen_baseline = True
         if version(baseline) < version(current) <= version(latest):
             end = headings[index + 1].start() if index + 1 < len(headings) else len(text)
             sections.append(text[match.start():end].strip())
-    if not seen_baseline or not any(section.startswith(f"## {latest}\n") for section in sections):
-        raise ValueError("The versioned changelog does not contain both baseline and latest releases")
+    if not any(section.startswith(f"## {latest}\n") for section in sections):
+        raise ValueError("The versioned changelog does not contain the latest release")
     excerpt = "\n\n".join(sections)
+    if not any(match.group(1) == baseline for match in headings):
+        # A major release can restart the changelog without earlier history.
+        excerpt = (f"[The versioned changelog does not include the baseline release {baseline}; "
+                   "review the upstream release notes for the skipped versions.]\n\n" + excerpt)
     limit = 40000
     if len(excerpt.encode("utf-8")) > limit:
         excerpt = (excerpt.encode("utf-8")[:limit].decode("utf-8", errors="ignore") +
